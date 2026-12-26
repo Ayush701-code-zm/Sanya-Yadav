@@ -3,6 +3,7 @@ import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import DarkProvider from "@/components/DarkProvider";
+import PointerCursor from "@/components/PointerCursor";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const instrument = Instrument_Serif({
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <DarkProvider>
           <SmoothScroll>{children}</SmoothScroll>
+          <PointerCursor />
         </DarkProvider>
       </body>
     </html>

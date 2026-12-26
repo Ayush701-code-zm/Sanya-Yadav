@@ -180,3 +180,77 @@ html.lenis, html.lenis body { height: auto; }
   50%  { transform: rotateX(-88deg); }
   100% { transform: rotateX(0deg); }
 }
+
+/* Custom pointer */
+.pointer-trail {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10001;
+  pointer-events: none;
+}
+.pointer-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 10003;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.pointer-cursor svg {
+  display: block;
+  position: absolute;
+  left: -15px;
+  top: -1px;
+  overflow: visible;
+}
+.pointer-cursor path {
+  fill: #fff0df;
+  stroke: #170a12;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  transition: fill 0.15s;
+}
+.pointer-cursor .pointer-edge {
+  stroke-width: 1.4;
+  opacity: 0.6;
+}
+.pointer-cursor.is-hovering path {
+  fill: #ffb81c;
+}
+html.has-pointer-cursor,
+html.has-pointer-cursor * {
+  cursor: none !important;
+}
+.pointer-splash {
+  position: fixed;
+  z-index: 10002;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.pointer-splash i { position: absolute; }
+.pointer-cut {
+  left: -34px;
+  top: -1.5px;
+  width: 68px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffb81c;
+}
+.pointer-drop {
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+@media (hover: none) and (pointer: coarse) {
+  .pointer-cursor, .pointer-trail, .pointer-splash { display: none; }
+}
